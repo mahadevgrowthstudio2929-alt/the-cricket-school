@@ -1,0 +1,399 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#061426">
+
+<title>The Cricket School | Cricket Analysis</title>
+
+<meta name="description" content="Explore cricket insights, match analysis and educational cricket reports with The Cricket School.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    min-height: 100%;
+    overflow: hidden;
+}
+
+body {
+    min-height: 100svh;
+    background:
+        radial-gradient(ellipse at 15% 15%, rgba(0,132,255,.20), transparent 45%),
+        radial-gradient(ellipse at 90% 85%, rgba(0,255,153,.13), transparent 40%),
+        #061426;
+    color: #fff;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 14px;
+}
+
+.glow {
+    position: fixed;
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: .16;
+    pointer-events: none;
+}
+
+.glow.one {
+    background: #008cff;
+    top: -100px;
+    left: -100px;
+}
+
+.glow.two {
+    background: #00f5a0;
+    bottom: -120px;
+    right: -100px;
+}
+
+.main-card {
+    width: 100%;
+    max-width: 390px;
+    position: relative;
+    padding: 22px 19px 15px;
+    border: 1px solid rgba(117,205,255,.22);
+    border-radius: 25px;
+    background: linear-gradient(
+        145deg,
+        rgba(15,43,72,.96),
+        rgba(5,20,38,.98)
+    );
+    box-shadow:
+        0 25px 70px rgba(0,0,0,.45),
+        inset 0 1px 0 rgba(255,255,255,.08);
+    text-align: center;
+    animation: enter .85s cubic-bezier(.2,.8,.2,1) both;
+}
+
+@keyframes enter {
+    from {
+        opacity: 0;
+        transform: translateY(35px) scale(.96);
+        filter: blur(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+.top-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #6fffc0;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    background: rgba(0,255,160,.08);
+    border: 1px solid rgba(0,255,160,.2);
+    border-radius: 30px;
+    padding: 7px 12px;
+    margin-bottom: 13px;
+}
+
+.status-dot {
+    width: 6px;
+    height: 6px;
+    background: #00f5a0;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #00f5a0;
+}
+
+.logo-wrap {
+    width: 88px;
+    height: 88px;
+    margin: 0 auto 11px;
+    border-radius: 23px;
+    padding: 3px;
+    background: linear-gradient(135deg,#008cff,#00f5a0);
+    box-shadow: 0 0 27px rgba(0,200,255,.2);
+    overflow: hidden;
+}
+
+.logo-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 20px;
+    background: #0b1e32;
+}
+
+h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 29px;
+    line-height: 1.05;
+    font-weight: 900;
+    letter-spacing: -.8px;
+}
+
+h1 span {
+    background: linear-gradient(90deg,#42b9ff,#53ffc0);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.subtitle {
+    font-size: 11px;
+    color: #a8bfd3;
+    margin-top: 8px;
+    line-height: 1.6;
+}
+
+.divider {
+    height: 1px;
+    margin: 17px 0;
+    background: linear-gradient(90deg,transparent,#24618a,transparent);
+}
+
+.section-heading {
+    font-family: 'Outfit', sans-serif;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #81b9dc;
+    margin-bottom: 11px;
+    font-weight: 800;
+}
+
+.highlights {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    text-align: left;
+}
+
+.highlight {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: linear-gradient(100deg,rgba(0,139,255,.12),rgba(0,255,157,.055));
+    border: 1px solid rgba(102,194,255,.13);
+}
+
+.highlight-icon {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    background: rgba(0,214,157,.12);
+    font-size: 16px;
+}
+
+.highlight-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.highlight-text strong {
+    display: block;
+    font-family: 'Outfit', sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    color: #fff;
+}
+
+.highlight-text small {
+    font-size: 9px;
+    color: #8eaec7;
+    display: block;
+    margin-top: 2px;
+}
+
+.highlight-value {
+    color: #58ffc0;
+    font-size: 12px;
+    font-weight: 900;
+    white-space: nowrap;
+}
+
+.join-btn {
+    width: 100%;
+    margin-top: 17px;
+    padding: 15px 12px;
+    border: 0;
+    border-radius: 13px;
+    background: linear-gradient(100deg,#087df5,#00d99a);
+    color: #04172a;
+    font-family: 'Outfit', sans-serif;
+    font-size: 14px;
+    font-weight: 900;
+    letter-spacing: .3px;
+    cursor: pointer;
+    box-shadow: 0 7px 25px rgba(0,213,160,.2);
+    animation: pulse 2s infinite;
+    transition: transform .2s;
+}
+
+.join-btn:active {
+    transform: scale(.97);
+}
+
+@keyframes pulse {
+    0%,100% { box-shadow: 0 7px 20px rgba(0,213,160,.18); }
+    50% { box-shadow: 0 7px 30px rgba(0,213,160,.42); }
+}
+
+.join-note {
+    color: #8faec5;
+    font-size: 9px;
+    margin-top: 8px;
+}
+
+.footer {
+    border-top: 1px solid rgba(255,255,255,.09);
+    margin-top: 16px;
+    padding-top: 12px;
+}
+
+.footer-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1.3px;
+    color: #fff;
+}
+
+.footer-user {
+    margin-top: 4px;
+    color: #57eab7;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+@media (max-height: 650px) {
+    body { padding: 7px; }
+    .main-card { padding: 13px 16px 11px; }
+    .top-label { margin-bottom: 7px; }
+    .logo-wrap { width: 66px; height: 66px; margin-bottom: 7px; }
+    h1 { font-size: 25px; }
+    .subtitle { margin-top: 5px; }
+    .divider { margin: 10px 0; }
+    .section-heading { margin-bottom: 7px; }
+    .highlights { gap: 5px; }
+    .highlight { padding: 7px 10px; }
+    .highlight-icon { width: 27px; height: 27px; }
+    .join-btn { margin-top: 11px; padding: 12px; }
+    .footer { margin-top: 10px; padding-top: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="glow one"></div>
+<div class="glow two"></div>
+
+<main class="main-card">
+
+    <div class="top-label">
+        <span class="status-dot"></span>
+        CRICKET INSIGHTS COMMUNITY
+    </div>
+
+    <div class="logo-wrap">
+        <img src="logo.png" alt="The Cricket School Logo"
+             onerror="this.style.display='none';">
+    </div>
+
+    <h1>THE <span>CRICKET</span><br>SCHOOL</h1>
+
+    <p class="subtitle">
+        Learn the game beyond the scoreboard.<br>
+        Explore cricket insights & match analysis.
+    </p>
+
+    <div class="divider"></div>
+
+    <div class="section-heading">WHY EXPLORE WITH US?</div>
+
+    <div class="highlights">
+
+        <div class="highlight">
+            <div class="highlight-icon">🏏</div>
+            <div class="highlight-text">
+                <strong>Experience Driven</strong>
+                <small>Cricket knowledge & insights</small>
+            </div>
+            <div class="highlight-value">7+ YEARS</div>
+        </div>
+
+        <div class="highlight">
+            <div class="highlight-icon">📊</div>
+            <div class="highlight-text">
+                <strong>Load Based Analysis</strong>
+                <small>Structured match insights</small>
+            </div>
+            <div class="highlight-value">REPORTS</div>
+        </div>
+
+        <div class="highlight">
+            <div class="highlight-icon">⭐</div>
+            <div class="highlight-text">
+                <strong>Community Trust Score</strong>
+                <small>Channel rating as provided</small>
+            </div>
+            <div class="highlight-value">4.9 / 5</div>
+        </div>
+
+    </div>
+
+    <button class="join-btn" id="joinBtn" type="button">
+        EXPLORE THE CRICKET COMMUNITY ↗
+    </button>
+
+    <p class="join-note">
+        Tap to explore cricket insights on Telegram
+    </p>
+
+    <footer class="footer">
+        <div class="footer-title">POWERED BY MAHADEV GROWTH STUDIO</div>
+        <div class="footer-user">TELEGRAM : @MGSAds</div>
+    </footer>
+
+</main>
+
+<script>
+document.getElementById("joinBtn").addEventListener("click", function () {
+    window.open(
+        "https://t.me/+XALTRJvUX5k1ZTk1",
+        "_blank",
+        "noopener,noreferrer"
+    );
+});
+</script>
+
+</body>
+</html>
